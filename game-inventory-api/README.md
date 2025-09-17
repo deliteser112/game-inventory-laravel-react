@@ -30,11 +30,6 @@ HP, Nginx, Postgres, Redis, RabbitMQ, RoadRunner, Swagger UI
 
 ## How to Use
 
-### Clone the Repository
-```bash
-git clone git@github.com:your-org/inventory-service.git
-cd inventory-service
-```
 
 ### Using the Makefile (Recommended)
 Everything is automated for you:
