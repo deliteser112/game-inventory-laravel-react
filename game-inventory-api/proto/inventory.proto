@@ -1,0 +1,15 @@
+syntax = "proto3";
+package inventory;
+
+message GetItemByIdRequest { int64 id = 1; }
+message ItemReply {
+    int64 id = 1;
+    string name = 2;
+    string type = 3;
+    string rarity = 4;
+    int32 quantity = 5;
+}
+
+service InventoryService {
+    rpc GetItemById (GetItemByIdRequest) returns (ItemReply);
+}

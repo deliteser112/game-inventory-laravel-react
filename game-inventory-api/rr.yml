@@ -1,0 +1,16 @@
+version: '3'
+server:
+  command: "php artisan rr:worker"
+  relay: "pipes"
+
+rpc:
+  listen: ":6001"
+
+logs:
+  mode: development
+
+grpc:
+  listen: ":9001"
+  proto:
+    - proto/inventory.proto
+  tls: false

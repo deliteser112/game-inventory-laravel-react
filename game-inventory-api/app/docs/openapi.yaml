@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: Inventory Service API
+  version: 1.0.0
+servers:
+  - url: http://localhost/api/v1
+paths:
+  /items:
+    get:
+      summary: List all items
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Create item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+      responses:
+        '201': { description: Created }
+  /items/{id}/quantity:
+    patch:
+      summary: Update quantity
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity: { type: integer }
+      responses:
+        '200': { description: Updated }
+  /items/{id}:
+    delete:
+      summary: Delete item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: Deleted }
+components:
+  schemas:
+    Item:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        type: { type: string }
+        rarity: { type: string }
+        quantity: { type: integer }

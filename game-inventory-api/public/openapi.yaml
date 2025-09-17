@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: Inventory Service API
+  version: 1.0.0
+servers:
+  - url: http://localhost
+paths:
+  /api/v1/items:
+    get:
+      summary: List items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Item' }
+    post:
+      summary: Create item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ItemCreate' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Item' }
+  /api/v1/items/{id}/quantity:
+    patch:
+      summary: Update item quantity
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity: { type: integer, minimum: 0 }
+              required: [quantity]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Item' }
+  /api/v1/items/{id}:
+    delete:
+      summary: Delete item
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: No Content }
+components:
+  schemas:
+    Item:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        type: { type: string }
+        rarity: { type: string }
+        quantity: { type: integer }
+      required: [id, name, type, rarity, quantity]
+    ItemCreate:
+      type: object
+      properties:
+        name: { type: string, maxLength: 120 }
+        type: { type: string, maxLength: 60 }
+        rarity: { type: string, maxLength: 60 }
+        quantity: { type: integer, minimum: 0 }
+      required: [name, type, rarity, quantity]
